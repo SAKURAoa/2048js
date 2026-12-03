@@ -23,7 +23,7 @@
 
 直接双击 `index.html` 即可。
 
-如果希望用本地服务器访问（更接近线上环境）：
+如果用本地服务器访问（更接近线上环境）：
 
 ```powershell
 python -m http.server 8123
@@ -54,15 +54,12 @@ python -m http.server 8123
 
 没有使用 canvas。每个方块是一个绝对定位的 `div`，位置通过 `transform: translate3d` 设置，配合 CSS `transition` 得到平滑滑动。被合并掉的方块会先滑到目标位置再淡出，随后从 DOM 移除；新方块和合并结果分别用独立的 `@keyframes` 做缩放动画。
 
-棋盘尺寸在 JavaScript 中按容器宽度实时计算，容器宽度变化时通过 `ResizeObserver` 重新排布，所以缩放窗口不会错位。
+棋盘尺寸在 JavaScript 中按容器宽度实时计算，容器宽度变化时通过 `ResizeObserver` 重新排布，缩放窗口不会错位。
 
 **输入**
 
 键盘事件监听在 `window` 上，映射方向键与 WASD；触摸事件监听在棋盘上，比较起点和终点的位移，取主轴方向作为滑动方向，并阻止滑动时页面跟着滚动。
 
-## 部署到 GitHub Pages
-
-在仓库的 **Settings → Pages** 中，把 Source 设为 `main` 分支的 `/ (root)`，稍等片刻即可通过 `https://<用户名>.github.io/<仓库名>/` 访问。纯静态文件，不需要任何构建步骤。
 
 ## 浏览器兼容
 
