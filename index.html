@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="用原生 JavaScript 实现的 2048 小游戏，支持键盘与触摸操作。">
+  <title>2048</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <h1 class="title">2048</h1>
+        <p class="subtitle">合并相同数字，拼出 2048</p>
+      </div>
+      <div class="scores">
+        <div class="score-box">
+          <span class="score-label">分数</span>
+          <span class="score-value" id="score">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-label">最高分</span>
+          <span class="score-value" id="best">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" class="btn" id="new-game">新游戏</button>
+      <span class="hint">方向键 / WASD 滑动，手机上直接滑动屏幕</span>
+    </div>
+
+    <div class="board" id="board">
+      <div class="grid-bg" id="grid-bg"></div>
+      <div class="tile-layer" id="tile-layer"></div>
+      <div class="overlay" id="overlay" hidden>
+        <p class="overlay-title" id="overlay-title"></p>
+        <p class="overlay-text" id="overlay-text"></p>
+        <div class="overlay-actions">
+          <button type="button" class="btn btn-primary" id="keep-playing" hidden>继续挑战</button>
+          <button type="button" class="btn" id="restart">再来一局</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-hint">相同数字相撞时会合并成一个，每次操作后棋盘上会多出一个 2 或 4。</p>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

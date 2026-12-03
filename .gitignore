@@ -1,0 +1,22 @@
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器与 IDE
+.vscode/
+.idea/
+*.swp
+
+# Trae 生成的临时资源
+.trae/
+.screenshots/
+.trae-html-share-packages/
+
+# 日志
+*.log
+npm-debug.log*
+
+# 如果以后引入构建工具
+node_modules/
+dist/
